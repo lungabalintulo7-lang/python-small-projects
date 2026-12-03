@@ -3,8 +3,8 @@ import random
 
 GAME_WIDTH = 500
 GAME_HEIGHT = 500
-SPEED = 50
-SPACE_SIZE = 20
+SPEED = 60
+SPACE_SIZE = 10
 BODY_PARTS = 2
 SNAKE_COLOUR = "Blue"
 FOOD_COLOUR = "Red"
@@ -22,7 +22,7 @@ class Snake:
             self.coordinates.append([0, 0])
 
         for x, y in self.coordinates:
-            square = canvas.create_oval(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill = SNAKE_COLOUR, tag = "snake")
+            square = canvas.create_rectangle(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill = SNAKE_COLOUR, tag = "snake")
             self.squares.append(square)
 
 
@@ -35,7 +35,7 @@ class Food:
 
         self.coordinates = [x, y]
 
-        canvas.create_rectangle(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill = FOOD_COLOUR, tag = "food")
+        canvas.create_oval(x, y, x + SPACE_SIZE, y + SPACE_SIZE, fill = FOOD_COLOUR, tag = "food")
         
 
 def next_turn(snake, food):
